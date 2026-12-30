@@ -27,3 +27,25 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Installed package smoke test
         run: python -c "import declared_coherence; assert declared_coherence.validate"
+
+  readme-links:
+    name: README links (advisory)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install ConformRepo 0.1.1
+        run: python -m pip install https://github.com/phuc-fook/conformrepo/archive/3572cab37e56be83b81139ec13fdbc0abf171b5a.zip
+      - name: Check local README links
+        run: |
+          status=0
+          conformrepo check --config .github/readme-links.yaml || status=$?
+          echo "README link check exit code: $status" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$status" -ne 0 ]; then
+            echo "::warning::README link check exited with $status. See the step log."
+          fi
