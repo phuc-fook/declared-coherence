@@ -1,0 +1,13 @@
+configuration_version: "0.1"
+repository:
+  root: ..
+  include_roots: ["."]
+  exclude_roots: [.git, .github, .venv, venv, build, dist, .cache, .pytest_cache, src, tests]
+  suffixes: [.md, .py, ""]
+required_paths: [README.md]
+reference_bindings:
+  - id: readme
+    select: README.md
+    extractor: markdown-link
+    relative_mode: by-syntax
+report: {destination: stdout, format: json}
